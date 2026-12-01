@@ -1,4 +1,4 @@
-# manoa-bathroom-finder
+# Manoa Bathroom Finder
 
 ## Table of contents
 
@@ -10,24 +10,16 @@
 * [Developer Guide](#developer-guide)
 * [Development History](#development-history)
 * [Continuous Integration](#continuous-integration)
-* [Walkthrough videos](#walkthrough-videos)
 * [Example enhancements](#example-enhancements)
 * [Team](#team)
 
 ## Overview
 
-manoa-bathroom-finder is a web application that helps UH Manoa students find and compare campus bathrooms. Students can search for a bathroom, view its location and details, read reviews, and submit updates about its current condition.
+Manoa Bathroom Finder helps the UH Mānoa community find and compare campus restrooms. Visitors can search by building, floor, or room, then check details such as accessibility, amenities, and closing time when available. They can also read community reviews and recent condition reports.
 
-The project addresses a simple problem: students often do not know whether a bathroom is clean, crowded, missing supplies, or accessible before they use it.
+Signed-in users can save favorites, rate restrooms, post quick condition updates, and propose new listings or corrections. Administrators manage restroom records and review submissions.
 
-The planned system includes:
-
-* A bathroom directory with locations, restroom types, stall counts, renovation dates, and accessibility information.
-* Community ratings for cleanliness, odor, and overall experience.
-* Recent reports for conditions such as missing soap, missing toilet paper, high odor, or long lines.
-* Search, filters, an interactive map, favorites, and an administrator review queue.
-
-The current prototype is built with HTML, CSS, and JavaScript. It uses Tailwind CSS, Font Awesome, Google Fonts, and Leaflet through CDNs.
+The app uses Next.js, React, Bootstrap, Leaflet, Auth.js, Prisma, and PostgreSQL.
 
 ## Deployment
 
@@ -48,55 +40,63 @@ The [M1 Project board](https://github.com/orgs/manoa-bathroom-finder/projects/2)
 
 ### Milestone 2
 
-The [M2 Project board](https://github.com/orgs/manoa-bathroom-finder/projects/5) tracks planned work for the second release.
+The [M2 Project board](https://github.com/orgs/manoa-bathroom-finder/projects/5) tracks work on the current release, including the searchable directory, individual restroom pages, closing times, and end-to-end tests for account and submission workflows.
 
 ## User Guide
 
+The screenshots below show the running app with sample data. The sample restroom details and reviews are for demonstration.
+
 ### Landing Page
 
-Manoa Bathroom Finder provides UH Manoa students with an easy way to locate and compare campus bathrooms. Users can explore restroom locations, check community ratings and recent condition reports, and find bathrooms that best fit their needs.
+Use **All Bathrooms** to browse the directory, **Interactive Map** to open the campus map, or **Sign in** to access your dashboard.
 
-![Landing Page](M1LandingPage.png)
+![Manoa Bathroom Finder landing page with navigation, a sign-in button, and a campus photo](images/current-app/landing.png)
+
+Campus photo by Travis Thurston, licensed under CC BY-SA 3.0. [Original photo](https://commons.wikimedia.org/wiki/File:UniversityHawaiiManoaCampusRoundtop.jpg) · [License](https://creativecommons.org/licenses/by-sa/3.0/)
 
 ### Sign-in Page
 
-The sign-in page uses a standard login interface where users can enter their email and password to access their account.
+Sign in with an email address and password. If you need an account, select **Sign up**.
 
-![Sign-in Page](M1SignInPage.png)
+![Sign-in page with email and password fields and a sign-up link](images/current-app/sign-in.png)
 
 ### Bathroom Directory
 
-The directory lets students search by building, floor, or room number. Filters can be used to find highly rated, accessible, renovated, or recently reported bathrooms.
+Search by building, floor, room, amenity, or notes. Narrow the results by restroom type, stall count, renovation year, recent condition report, or listed accessibility. You can also sort by rating and open a result for more details.
 
-![Bathroom directory mockup](M1DashBoard.png)
+![Campus bathroom directory showing the search bar, filters, and restroom cards](images/current-app/directory.png)
 
 ### Interactive Map
 
-The map displays restroom locations across campus. Selecting a location shows its details and allows the student to inspect or report its condition.
-
-![Interactive map mockup](M1Map.png)
+Pan and zoom the Leaflet campus map. Below it, **Find a Restroom** lets you search by building, filter by amenity or accessibility, and open a restroom record. The map itself currently has a placeholder marker.
 
 ### Bathroom Details
 
-The details view shows the restroom type, stall count, renovation date, accessibility information, favorites, ratings, and recent community reports.
+The detail page shows the building, floor, room number, closing time, restroom type, stall count, renovation year, accessibility, and amenities when recorded. It shows overall, cleanliness, and odor scores from approved reviews alongside recent condition reports.
 
-![Bathroom details mockup with demo ratings](bathroom-details.png)
+![Restroom detail page with a closing time, community rating, approved review, and condition report](images/current-app/restroom-details.png)
+
+### User Dashboard
+
+Use **My Dashboard** to save a favorite, review your activity, or propose a new restroom or correction.
+
+![User dashboard showing saved favorites, reviews, quick reports, bathroom requests, and contribution buttons](images/current-app/dashboard.png)
 
 ### Reviews
 
-Students can submit an overall star rating, cleanliness score, odor score, supply checks, tags, and a written comment. The review prototype also includes a preview of the post before it is submitted.
+Select **Write Review** on your dashboard, choose a restroom, and rate your overall experience, cleanliness, and odor. You can also add condition tags and a comment.
 
 ### Quick Reports
 
-Students can quickly report that a restroom was freshly sanitized, out of paper or soap, high odor, or crowded. They can also add a short note.
+Select **Quick Condition Report** on your dashboard to report a current condition, such as missing soap or a strong odor. Choose the restroom and a condition, then add an optional note.
 
-![Demo cleanliness report form](bathroom-reports.png)
+![Quick condition report form with a restroom selector, condition options, and a notes field](images/current-app/quick-report.png)
 
 ### Administration
 
-Administrators will be able to review bathroom requests, data corrections, reviews, and condition reports before approving or rejecting them.
+Administrators can add, edit, or remove restroom records, moderate reviews, approve or reject new restroom and correction requests, and suspend or restore accounts.
 
-![Administration mockup](M1Admin.png)
+![Administration dashboard with controls for restroom records, reviews, requests, and users](images/current-app/admin.png)
 
 ## Community Feedback
 
@@ -104,30 +104,29 @@ The project is intended to make it easier for students to find useful and curren
 
 ## Developer Guide
 
-The current prototype does not require a build step. The main prototype files are:
+Clone the [application repository](https://github.com/manoa-bathroom-finder/manoa-bathroom-finder) and create a local PostgreSQL database. From the app checkout, copy `sample.env` to `.env`, set `DATABASE_URL` to the new database, and configure `AUTH_SECRET` and `AUTH_URL` for local development. Then run the following commands.
 
-* `manoa-bathroom-finder-mockup.html` — bathroom directory, map, bathroom details, favorites, and admin queue.
-* `campus_bathroom_rating_reviews.html` — ratings, reviews, quick reports, and the community feed.
+```sh
+npm install
+npx prisma migrate dev
+npx prisma generate
+npm run seed
+npm run dev
+```
 
-The current mockup uses sample data in the browser. A production version will need a shared database, authentication, authorization, and permanent moderation.
+Open `http://localhost:3000` to use the local app. The seed command adds development accounts and sample restroom records.
 
 ## Development History
 
-The project began as a proposal for a UH Manoa bathroom locator and tier list. The first prototypes focused on the main directory and map. Later work added detailed reviews, live condition reports, supply checks, community-feed filters, and administrator workflows.
-
-The next major step is connecting the prototype to persistent application data so that students can see the same reviews and reports across devices.
+The project began as a proposal for a UH Mānoa restroom locator and tier list. The team prototyped the directory, map, reviews, and reports in HTML, then built the Next.js app with shared data in PostgreSQL. The current app connects the public directory and restroom details with account dashboards and moderation tools.
 
 ## Continuous Integration
 
-Continuous integration has not been added yet. A future GitHub Actions workflow will build the application and run checks for the front-end code.
-
-## Walkthrough videos
-
-Walkthrough videos have not been recorded yet. A future walkthrough will demonstrate searching for a bathroom, inspecting its details, submitting a review, and posting a quick condition report.
+The application’s [GitHub Actions workflow](https://github.com/manoa-bathroom-finder/manoa-bathroom-finder/actions) runs linting, builds the app, and runs Playwright end-to-end tests against a seeded PostgreSQL database. The tests cover page availability and workflows such as changing an account password, submitting a condition report or review, and editing a restroom record.
 
 ## Example enhancements
 
-* Add directions and building hours.
+* Add directions and complete building hours.
 * Add notifications for favorited bathrooms.
 * Add charts showing cleanliness and odor over time.
 * Add a transparent bathroom tier list.
