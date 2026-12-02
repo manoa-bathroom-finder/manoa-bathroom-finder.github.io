@@ -126,6 +126,8 @@ The project began as a proposal for a UH Mānoa restroom locator and tier list. 
 
 ## Continuous Integration
 
+[![CI](https://github.com/manoa-bathroom-finder/manoa-bathroom-finder/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/manoa-bathroom-finder/manoa-bathroom-finder/actions/workflows/ci.yml)
+
 The application’s [GitHub Actions workflow](https://github.com/manoa-bathroom-finder/manoa-bathroom-finder/actions) runs linting, builds the app, and runs Playwright end-to-end tests against a seeded PostgreSQL database. The tests cover page availability and workflows such as changing an account password, submitting a condition report or review, and editing a restroom record.
 
 ## Example enhancements
