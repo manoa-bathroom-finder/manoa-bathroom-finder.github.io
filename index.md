@@ -42,6 +42,10 @@ The [M1 Project board](https://github.com/orgs/manoa-bathroom-finder/projects/2)
 
 The [M2 Project board](https://github.com/orgs/manoa-bathroom-finder/projects/5) tracks work on the current release, including the searchable directory, individual restroom pages, closing times, and end-to-end tests for account and submission workflows.
 
+### Milestone 3
+
+The [M3 Project board](https://github.com/orgs/manoa-bathroom-finder/projects/6) tracks planned improvements for the final release, including assigned tasks and upcoming work.
+
 ## User Guide
 
 The screenshots below show the running app with sample data. The sample restroom details and reviews are for demonstration.
