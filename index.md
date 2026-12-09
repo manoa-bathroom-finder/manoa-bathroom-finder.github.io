@@ -127,17 +127,65 @@ This participant submitted a review and a live condition report and said both fe
 We have recorded GPS-based navigation and multiple-condition live reports as suggested improvements. These suggestions have not yet been implemented. We will review the remaining feedback before deciding which changes to prioritize.
 ## Developer Guide
 
-Clone the [application repository](https://github.com/manoa-bathroom-finder/manoa-bathroom-finder) and create a local PostgreSQL database. From the app checkout, copy `sample.env` to `.env`, set `DATABASE_URL` to the new database, and configure `AUTH_SECRET` and `AUTH_URL` for local development. Then run the following commands.
+### Prerequisites
+
+Ensure the following tools are installed and running locally before setting up the project:
+
+- **Node.js** (v20 or later) and **npm**
+- **PostgreSQL** running locally
+
+### Installation and Local Setup
+
+1. Clone the [application repository](https://github.com/manoa-bathroom-finder/manoa-bathroom-finder) and install dependencies:
+
+   ```sh
+   git clone [https://github.com/manoa-bathroom-finder/manoa-bathroom-finder.git](https://github.com/manoa-bathroom-finder/manoa-bathroom-finder.git)
+   cd manoa-bathroom-finder
+   npm install
+   ```
+
+2. Copy `sample.env` to `.env` and configure the environment variables for local development:
+
+   - `DATABASE_URL`: PostgreSQL connection string for your local database
+   - `AUTH_SECRET`: Secret key used by Auth.js for session encryption
+   - `AUTH_URL`: Set to `http://localhost:3000`
+
+3. Apply database migrations, generate the Prisma client, seed sample data, and start the development server:
+
+   ```sh
+   npx prisma migrate dev
+   npx prisma generate
+   npm run seed
+   npm run dev
+   ```
+
+4. Open `http://localhost:3000` to use the local app. The `npm run seed` command runs `src/seed.ts` to populate sample campus restroom records and development accounts defined in `config/settings.development.json` (including standard user `john@foo.com` with password `changeme`).
+
+### Project Structure
+
+- `src/app/` — Next.js App Router pages and API routes (`/bathroom`, `/bathroom/[id]`, `/map`, `/dashboard`, `/admin`, and `/auth/*`).
+- `src/components/` — Client-side React components organized by feature (`admin/`, `bathroom/`, `dashboard/`, and `map/`).
+- `src/lib/` — Server Actions (`*Actions.ts`), data loaders (`*Data.ts`), Auth.js configuration, restroom hours utilities, and Prisma client helpers.
+- `prisma/` — Database schema (`schema.prisma`) and SQL migration history (`migrations/`).
+- `src/seed.ts` & `config/` — Database seeding script and default development account/data settings (`settings.development.json`).
+- `tests/` — Playwright end-to-end tests for page availability, authentication, and form submissions.
+
+### Modifying the System
+
+- **Database Schema and Seed Data:** Edit `prisma/schema.prisma` to add or update tables and fields, then run `npx prisma migrate dev --name <migration-name>` and `npx prisma generate` to apply the migration and regenerate the Prisma client. To update seeded restrooms or test users, edit `src/seed.ts` or `config/settings.development.json` and re-run `npm run seed`.
+- **Pages and Server Logic:** Add or update routes under `src/app/` using Server Components for data fetching (`src/lib/*Data.ts`) and Server Actions (`src/lib/*Actions.ts`) for mutations such as reviews, quick condition reports, favorites, and admin moderation.
+- **UI and Interactive Map:** Modify feature-specific interactive components in `src/components/` (for example, `LeafletMap.tsx` for campus map pins and shared-building floor listings, or `AdminDashboardClient.tsx` for moderation workflows).
+
+### Linting and Testing
+
+Before opening a pull request or pushing to `main`, run ESLint and the Playwright test suite locally (matching the GitHub Actions CI workflow):
 
 ```sh
-npm install
-npx prisma migrate dev
-npx prisma generate
-npm run seed
-npm run dev
+npm run lint
+npm run playwright
 ```
 
-Open `http://localhost:3000` to use the local app. The seed command adds development accounts and sample restroom records.
+Ensure your local PostgreSQL instance is running and seeded before executing Playwright tests.
 
 ## Development History
 
