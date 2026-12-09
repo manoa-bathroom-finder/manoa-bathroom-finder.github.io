@@ -108,6 +108,23 @@ Administrators can add, edit, or remove restroom records, moderate reviews, appr
 
 The project is intended to make it easier for students to find useful and current information about campus bathrooms. Feedback will help us decide which details are most useful, how reports should be moderated, and which filters students use most often.
 
+We have received two participant responses so far. Additional feedback will be added as it is collected.
+
+### Participant 1
+
+This participant found the search feature useful for finding campus restrooms. They suggested adding GPS-based navigation to make it easier to reach restroom locations.
+
+![Participant 1 feedback](images/feedback/participant-1.png)
+
+### Participant 2
+
+This participant submitted a review and a live condition report and said both features worked well. They reported no confusion or failures and suggested allowing multiple conditions to be selected in a single live report.
+
+![Participant 2 feedback](images/feedback/participant-2.png)
+
+### Team Response
+
+We have recorded GPS-based navigation and multiple-condition live reports as suggested improvements. These suggestions have not yet been implemented. We will review the remaining feedback before deciding which changes to prioritize.
 ## Developer Guide
 
 Clone the [application repository](https://github.com/manoa-bathroom-finder/manoa-bathroom-finder) and create a local PostgreSQL database. From the app checkout, copy `sample.env` to `.env`, set `DATABASE_URL` to the new database, and configure `AUTH_SECRET` and `AUTH_URL` for local development. Then run the following commands.
