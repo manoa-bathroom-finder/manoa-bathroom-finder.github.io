@@ -15,9 +15,11 @@
 
 ## Overview
 
-Manoa Bathroom Finder helps the UH Mānoa community find and compare campus restrooms. Visitors can search by building, floor, or room, then check details such as accessibility, amenities, and closing time when available. They can also read community reviews and recent condition reports.
+Manoa Bathroom Finder helps the UH Mānoa community find and compare campus restrooms. Visitors can search by building, floor, or room, then check details such as accessibility, amenities, and opening and closing hours when available. They can also read community reviews and recent condition reports. The system helps students, staff, and visitors find restrooms that fit their location and needs.
 
-Signed-in users can save favorites, rate restrooms, post quick condition updates, and propose new listings or corrections. Administrators manage restroom records and review submissions.
+The interactive campus map connects location pins to restroom listings and shows restrooms on different floors at a shared location.
+
+Signed-in users can save favorites, rate restrooms, post quick condition updates, and propose new listings or corrections, including suggested opening and closing times. Administrators manage restroom records and review submissions before applying corrections. An admin-only Edit Restroom button on detail pages opens the existing edit form for the selected restroom.
 
 The app uses Next.js, React, Bootstrap, Leaflet, Auth.js, Prisma, and PostgreSQL.
 
@@ -40,11 +42,11 @@ The [M1 Project board](https://github.com/orgs/manoa-bathroom-finder/projects/2)
 
 ### Milestone 2
 
-The [M2 Project board](https://github.com/orgs/manoa-bathroom-finder/projects/5) tracks work on the current release, including the searchable directory, individual restroom pages, closing times, and end-to-end tests for account and submission workflows.
+The [M2 Project board](https://github.com/orgs/manoa-bathroom-finder/projects/5) tracks work completed for the second release, including the searchable directory, individual restroom pages, closing times, and end-to-end tests for account and submission workflows.
 
 ### Milestone 3
 
-The [M3 Project board](https://github.com/orgs/manoa-bathroom-finder/projects/6) tracks planned improvements for the final release, including assigned tasks and upcoming work.
+The [M3 Project board](https://github.com/orgs/manoa-bathroom-finder/projects/6) tracks work on the final release, including map pins connected to restroom listings, multiple floors at shared map locations, opening and closing hours, user-submitted hours corrections, admin edit shortcuts, real-data verification, testing, and documentation.
 
 ## User Guide
 
