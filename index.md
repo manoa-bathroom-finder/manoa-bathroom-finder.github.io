@@ -50,7 +50,7 @@ The [M3 Project board](https://github.com/orgs/manoa-bathroom-finder/projects/6)
 
 ## User Guide
 
-The screenshots below show the running app with sample data. The sample restroom details and reviews are for demonstration.
+The screenshots show examples from the running app. Listings, reviews, and reports can change over time.
 
 ### Landing Page
 
@@ -60,49 +60,88 @@ Use **All Bathrooms** to browse the directory, **Interactive Map** to open the c
 
 Campus photo by Travis Thurston, licensed under CC BY-SA 3.0. [Original photo](https://commons.wikimedia.org/wiki/File:UniversityHawaiiManoaCampusRoundtop.jpg) · [License](https://creativecommons.org/licenses/by-sa/3.0/)
 
-### Sign-in Page
+### Accounts
 
-Sign in with an email address and password. If you need an account, select **Sign up**.
+Select **Sign Up** on the sign-in page to register with an email address and a password. After signing in, open the account menu to **Change Password** or **Sign Out**.
 
 ![Sign-in page with email and password fields and a sign-up link](images/current-app/sign-in.png)
 
+![Account registration form with email, password, and password confirmation](images/current-app/sign-up.png)
+
+![Change Password form with fields for the current password and the new password](images/current-app/change-password.png)
+
+![Sign-out confirmation with Sign Out and Cancel buttons](images/current-app/sign-out.png)
+
 ### Bathroom Directory
 
-Search by building, floor, room, amenity, or notes. Narrow the results by restroom type, stall count, renovation year, recent condition report, or listed accessibility. You can also sort by rating and open a result for more details.
+Search by building, floor, room number, amenity, or notes. Use the filters to narrow results by building, floor, restroom type, amenity, minimum stall count, renovation status, accessibility, or photo availability. Sort by building, rating, stall count, or most recent renovation. Select **View all fields & details** on a result to open the listing.
 
 ![Campus bathroom directory showing the search bar, filters, and restroom cards](images/current-app/directory.png)
 
 ### Interactive Map
 
-Pan and zoom the Leaflet campus map. Below it, **Find a Restroom** lets you search by building, filter by amenity or accessibility, and open a restroom record. The map itself currently has a placeholder marker.
+Pan and zoom the campus map and select a pin to see the restrooms at that location. A pin can list multiple restrooms on different floors. Select a restroom in the popup to open its detail page. Use the map's **Filters** to search by building or narrow pins by restroom type, accessibility, and amenities. The **Find a Restroom** list below the map also lets you search, filter, and open listings.
+
+![Campus map with restroom pins, a filter panel, and an open POST Building popup listing restrooms by floor](images/current-app/map.png)
 
 ### Bathroom Details
 
-The detail page shows the building, floor, room number, closing time, restroom type, stall count, renovation year, accessibility, and amenities when recorded. It shows overall, cleanliness, and odor scores from approved reviews alongside recent condition reports.
+The detail page shows the building, floor, room number, restroom type, stall count, renovation year, accessibility, and amenities when recorded. Check **Hours** for opening and closing information and follow **Check official hours** when a source is available. Select a photo to open the gallery. The page also shows overall, cleanliness, and odor scores from approved reviews alongside recent condition reports.
 
-![Restroom detail page with a closing time, community rating, approved review, and condition report](images/current-app/restroom-details.png)
+![Restroom detail page showing the facility information and hours](images/current-app/restroom-details.png)
+
+![Restroom detail page contribution panel with Write a Review and Suggest a Correction buttons](images/current-app/detail-contribute.png)
 
 ### User Dashboard
 
-Use **My Dashboard** to save a favorite, review your activity, or propose a new restroom or correction.
+Open **My Dashboard**, choose a restroom under **My Favorite Bathrooms**, and select **Save Favorite**. Use a saved card to start a **Quick Report** or **Review** for that restroom, or select **Unfavorite** to remove it. The heart icon in the navigation opens the dashboard. The dashboard also shows your submitted reviews, quick reports, and bathroom requests. You can delete your own reviews and remove your own quick reports there.
 
 ![User dashboard showing saved favorites, reviews, quick reports, bathroom requests, and contribution buttons](images/current-app/dashboard.png)
 
 ### Reviews
 
-Select **Write Review** on your dashboard, choose a restroom, and rate your overall experience, cleanliness, and odor. You can also add condition tags and a comment.
+Select **Write Review** on your dashboard and choose a restroom, or open the review form from a restroom detail page. Rate your overall experience, cleanliness, and odor. You can add condition tags, a comment, and an optional JPG, PNG, or WebP photo up to 5 MB with a label. Approved reviews appear on the restroom detail page.
+
+![Review form with a restroom selector and ratings for overall experience, cleanliness, and odor](images/current-app/review.png)
 
 ### Quick Reports
 
-Select **Quick Condition Report** on your dashboard to report a current condition, such as missing soap or a strong odor. Choose the restroom and a condition, then add an optional note.
+Select **Live Report** in the navigation or **Quick Condition Report** on your dashboard. Choose a restroom and a current condition, such as missing soap or a strong odor, then add an optional note. Recent reports appear on the restroom detail page.
 
 ![Quick condition report form with a restroom selector, condition options, and a notes field](images/current-app/quick-report.png)
 
+### Propose a New Restroom or Correction
+
+On **My Dashboard**, select **Propose Bathroom / Correction**. Use the new restroom option to propose a location, or choose **Suggest Static Correction** and select an existing restroom. You can also start a correction from the restroom detail page. Provide the details you know, such as floor, room number, amenities, accessibility, opening and closing times, and wayfinding notes. After submitting, check the request status under **My Bathroom Requests**.
+
+![New Restroom Location form with building, floor, hours, and amenities fields](images/current-app/request.png)
+
+![Suggest Static Correction form with an existing restroom selected and fields for proposed hours](images/current-app/correction.png)
+
 ### Administration
 
-Administrators can add, edit, or remove restroom records, moderate reviews, approve or reject new restroom and correction requests, and suspend or restore accounts.
+Open **Admin Queue** to reach the **Site Administration Console**.
 
-![Administration dashboard with controls for restroom records, reviews, requests, and users](images/current-app/admin.png)
+- In **Bathroom Addition & Change Requests**, filter by status, open the request details, and approve or reject pending proposals or corrections.
+- In **Review Moderation Queue**, search by building or submitter and filter by status. Approve, flag, or delete reviews as needed.
+- In **User Account Management**, search by email or filter by account status. Use **Suspend Account** or restore access from the corresponding account row.
+- In **Registered Campus Restrooms**, search by building, floor, or room and filter by restroom type or **ADA Only**. Use **Edit** or **Delete** on a record. **Edit Restroom** on a restroom detail page opens the same edit form for that record. Admins can also delete individual photos from the detail page gallery.
+
+![Administration console with summary counts and filters for requests, review moderation, and accounts](images/current-app/admin-console.png)
+
+![Request preview showing the proposed restroom details and opening and closing times](images/current-app/admin-request.png)
+
+![Review moderation panel with status filters, search, and Flag and Delete actions](images/current-app/admin-moderation.png)
+
+![User account management table showing the role, contributions, account status, and Suspend Account action](images/current-app/admin-accounts.png)
+
+![Registered Campus Restrooms table filtered to Campus Center, with Edit and Delete actions](images/current-app/admin-records.png)
+
+![Edit Campus Restroom form populated with an existing restroom record](images/current-app/admin-edit-restroom.png)
+
+Use **Add New Restroom** to register a record. Enter the building and floor, then fill in the available facility details, including opening and closing times if known. Click the map or drag the pin to set the coordinates, or enter latitude and longitude directly.
+
+![Admin registration form with building and floor fields, a campus map for setting coordinates, and accessibility options](images/current-app/admin-add-restroom.png)
 
 ## Community Feedback
 
