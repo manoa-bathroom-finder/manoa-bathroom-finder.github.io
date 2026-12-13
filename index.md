@@ -143,27 +143,22 @@ Use **Add New Restroom** to register a record. Enter the building and floor, the
 
 ![Admin registration form with building and floor fields, a campus map for setting coordinates, and accessibility options](images/current-app/admin-add-restroom.png)
 
+
 ## Community Feedback
 
-The project is intended to make it easier for students to find useful and current information about campus bathrooms. Feedback will help us decide which details are most useful, how reports should be moderated, and which filters students use most often.
+The project is intended to make it easier for students to find useful and current information about campus bathrooms. Community feedback helped us understand what worked well and identify areas for improvement.
 
-We received five participant responses. Below is feedback from some of our participants on how we can improve the site.
+We received feedback from five participants. They liked the website's easy navigation, search feature, rating system, reviews, and live reports. They also provided suggestions to improve the overall user experience.
 
-### Participant 1
-
-This participant found the search feature useful for finding campus restrooms. They suggested adding GPS-based navigation to make it easier to reach restroom locations.
-
-![Participant 1 feedback](images/feedback/participant-1.png)
-
-### Participant 2
-
-This participant submitted a review and a live condition report and said both features worked well. They reported no confusion or failures and suggested allowing multiple conditions to be selected in a single live report.
-
-![Participant 2 feedback](images/feedback/participant-2.png)
+<img src="images/feedback/feedback.png" alt="Community feedback from five participants" width="100%">
 
 ### Team Response
 
-We discussed whether to add GPS-based navigation and decided against it because inconsistent GPS tracking would make directions too unreliable. We also noted the suggestion to let users select multiple conditions in a single live report and will consider it as we review the remaining feedback.
+We discussed adding GPS-based navigation and decided against it because inconsistent GPS tracking could make directions unreliable.
+
+We also reviewed suggestions about selecting multiple conditions in live reports, adding more bathroom pictures, and improving rating filters. Due to time constraints, these suggestions were not implemented but could be considered for future development.
+
+Overall, the community feedback helped us understand the strengths of our application and identify areas for improvement.
 
 ## Developer Guide
 
