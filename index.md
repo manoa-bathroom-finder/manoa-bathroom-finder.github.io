@@ -253,4 +253,4 @@ The application’s [GitHub Actions workflow](https://github.com/manoa-bathroom-
 * Mina Girgis
 * Junhong Xiong
 
-[Team Contract](https://docs.google.com/document/d/1HAmrxqY5iD_ex8r_4eDPRyNtqC99hyQi__yDae6Tv88/edit?usp=sharing)
+[Team Contract](https://github.com/manoa-bathroom-finder/manoa-bathroom-finder.github.io/blob/main/FP%202%20%E2%80%94%20Team%20Contract%20.pdf)
