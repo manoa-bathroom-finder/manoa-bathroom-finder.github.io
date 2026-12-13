@@ -147,7 +147,7 @@ Use **Add New Restroom** to register a record. Enter the building and floor, the
 
 The project is intended to make it easier for students to find useful and current information about campus bathrooms. Feedback will help us decide which details are most useful, how reports should be moderated, and which filters students use most often.
 
-We have received two participant responses so far. Additional feedback will be added as it is collected.
+We received five participant responses. Below is feedback from some of our participants on how we can improve the site.
 
 ### Participant 1
 
@@ -163,7 +163,8 @@ This participant submitted a review and a live condition report and said both fe
 
 ### Team Response
 
-We have recorded GPS-based navigation and multiple-condition live reports as suggested improvements. These suggestions have not yet been implemented. We will review the remaining feedback before deciding which changes to prioritize.
+We discussed whether to add GPS-based navigation and decided against it because inconsistent GPS tracking would make directions too unreliable. We also noted the suggestion to let users select multiple conditions in a single live report and will consider it as we review the remaining feedback.
+
 ## Developer Guide
 
 ### Prerequisites
